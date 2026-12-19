@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "夜声 SleepVoice",
+    "slug": "sleepvoice-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "scheme": "sleepvoice",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sleepvoice.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "夜声需要使用麦克风记录睡眠声音，并在本机分析疑似说话片段。"
+      }
+    },
+    "android": {
+      "package": "com.sleepvoice.app",
+      "permissions": [
+        "RECORD_AUDIO",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_MICROPHONE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#080e18",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-av",
+        {
+          "microphonePermission": "夜声需要使用麦克风记录睡眠声音，并在本机分析疑似说话片段。"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c40d76c6-f1ee-47e3-a6cb-2aa26e4fe63b"
+      }
+    },
+    "owner": "mjtkis-team"
+  }
+}
