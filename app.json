@@ -3,6 +3,7 @@
     "name": "夜声 SleepVoice",
     "slug": "sleepvoice-mobile",
     "version": "1.0.0",
+    "newArchEnabled": false,
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
