@@ -41,3 +41,7 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# native Kotlin build outputs
+native-app/.gradle/
+native-app/build/
