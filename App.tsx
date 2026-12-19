@@ -47,15 +47,6 @@ export default function App() {
       if (!raw) return;
       try { setHistory(JSON.parse(raw)); } catch { setHistory([]); }
     });
-    Audio.setAudioModeAsync({
-      allowsRecordingIOS: true,
-      playsInSilentModeIOS: true,
-      staysActiveInBackground: true,
-      interruptionModeIOS: InterruptionModeIOS.DoNotMix,
-      interruptionModeAndroid: InterruptionModeAndroid.DoNotMix,
-      shouldDuckAndroid: false,
-      playThroughEarpieceAndroid: false,
-    }).catch(() => undefined);
     return () => { if (pollTimer.current) clearInterval(pollTimer.current); };
   }, []);
 
