@@ -1,5 +1,4 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Audio, InterruptionModeAndroid, InterruptionModeIOS } from 'expo-av';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -15,6 +14,7 @@ import {
 type EventType = 'sound' | 'speech';
 type SoundEvent = { type: EventType; offsetSeconds: number; durationSeconds: number; intensity: number };
 type Session = { id: string; date: string; durationSeconds: number; events: SoundEvent[]; uri?: string | null };
+type RecordingLike = any;
 
 type Segment = { startedAt: number; peakDb: number; samples: number };
 
@@ -28,7 +28,7 @@ const DEMO_EVENTS: SoundEvent[] = [
 ];
 
 export default function App() {
-  const [recording, setRecording] = useState<Audio.Recording | null>(null);
+  const [recording, setRecording] = useState<RecordingLike | null>(null);
   const [isPaused, setIsPaused] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [levelDb, setLevelDb] = useState(-60);
@@ -60,6 +60,7 @@ export default function App() {
 
   const startRecording = async () => {
     try {
+      const { Audio, InterruptionModeAndroid, InterruptionModeIOS } = await import('expo-av');
       const permission = await Audio.requestPermissionsAsync();
       setPermissionReady(permission.granted);
       if (!permission.granted) {
@@ -94,7 +95,7 @@ export default function App() {
     }
   };
 
-  const beginMetering = (activeRecording: Audio.Recording) => {
+  const beginMetering = (activeRecording: RecordingLike) => {
     if (pollTimer.current) clearInterval(pollTimer.current);
     pollTimer.current = setInterval(async () => {
       try {
